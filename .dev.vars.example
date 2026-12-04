@@ -1,0 +1,9 @@
+# Gamejolt
+GJ_GAME_ID=
+GJ_GAME_PRIVATE_KEY=
+
+# JWT
+JWT_SECRET=
+
+# API KEY
+API_KEY=

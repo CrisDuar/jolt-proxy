@@ -21,6 +21,9 @@
 - Node.js installed locally.
 
 ### Environment Variables
+
+The file `.dev.vars` is only used for development. It follows the next structure.
+
 ```text
 # Gamejolt
 GJ_GAME_ID=
@@ -31,6 +34,13 @@ JWT_SECRET=
 
 # API KEY
 API_KEY=
+```
+For deployments, you must run the following commands.
+```bash
+wrangler secret put GJ_GAME_ID -env
+wrangler secret put GJ_GAME_PRIVATE_KEY -env
+wrangler secret put JWT_SECRET -env
+wrangler secret put API_KEY -env
 ```
 
 ## Installation
@@ -49,9 +59,10 @@ npm install
 npm run dev
 ```
 
-Deployment
+Login and deployment
 
 ```bash
+npx wrangler login
 npm run deploy
 ```
 
@@ -63,8 +74,27 @@ npm run cf-typegen
 
 ## Usage & Endpoints
 
+The application currently has the following resources.  
+| Module | Description | status |
+|--------|-------------|--------|
+| `authentication` | Contains the functionalities to log in. | **Functional** |
+| `users` | Users features, such as logged user info, sessions and friends. | **Functional** | 
+| `storage` | Cloud storage of key-value string pairs | **WIP** |
+| `scores` | Online score tables | **Not implemented yet** |
+| `trophies` | Game trophies and achievements | **Not implemented yet** |
+| `time` | Time data from the Game Jolt server | **Not implemented yet** |
+
+Here are some examples of endpoints you may use.  
 | Method | Proxy Endpoint | Game Jolt Endpoint | Description |
-| GET | /api/auth/logih | /users/auth | Returns a JWT |
+|--------|----------------|--------------------|------------|
+| GET | `/api/auth/login` | `/users/auth` | Returns an auth token. |
+| GET | `/api/users/me` | `/users/` | Returns logged user info. |
+| GET | `/api/storage/data/:key` | `/data-store/` | Returns a global key. |
+| POST | `/api/storage/data/user/:key` | `/data-store/` | Returns a user logged key. |
+| GET | `/api/storage/set/:key` | `/data-store/set/` | Sets a global key. |
+| POST | `/api/storage/set/user/:key` | `/data-store/set/` | Sets a user logged key. |  
+
+To adjust parameters like CORS valid origins or the amount of requests a client can make, modify [`config.ts`](./src/config.ts)
 
 ## Contributions
 

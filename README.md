@@ -1,9 +1,16 @@
-# Jolt-Proxy
+# 
+
+<div align="center">
+
+# ![](./Assets/logo.svg?raw=true)<br> Jolt-Proxy
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/status-active-success.svg)]()
 [![Game Jolt API](https://img.shields.io/badge/Game%20Jolt%20API-v1.2-brightgreen.svg)](https://gamejolt.com/game-api)
 
 **Jolt-Proxy** is an API proxy designed to provide a layer of security to your Game Jolt API implementation. Its main purpose is to keep private information like the `game_id` or the `private_key` away from the client.
+
+
+</div>
 
 ## Main Features
 * **Server-side Secrets:** The game's secret keys are stored on the server.

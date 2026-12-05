@@ -90,9 +90,9 @@ Here are some examples of endpoints you may use.
 | GET | `/api/auth/login` | `/users/auth` | Returns an auth token. |
 | GET | `/api/users/me` | `/users/` | Returns logged user info. |
 | GET | `/api/storage/data/:key` | `/data-store/` | Returns a global key. |
-| POST | `/api/storage/data/user/:key` | `/data-store/` | Returns a user logged key. |
-| GET | `/api/storage/set/:key` | `/data-store/set/` | Sets a global key. |
-| POST | `/api/storage/set/user/:key` | `/data-store/set/` | Sets a user logged key. |  
+| GET | `/api/storage/data/user/:key` | `/data-store/` | Returns a user logged key. |
+| POST | `/api/storage/data` | `/data-store/set/` | Sets a global key. |
+| POST | `/api/storage/data/user` | `/data-store/set/` | Sets a user logged key. |  
 
 To adjust parameters like CORS valid origins or the amount of requests a client can make, modify [`config.ts`](./src/config.ts)
 

@@ -1,15 +1,19 @@
 import { Hono } from "hono";
-import { getConnInfo } from '@hono/cloudflare-workers'
 import type { JwtVariables } from 'hono/jwt'
+
+import { getConnInfo } from '@hono/cloudflare-workers'
+import { showRoutes } from 'hono/dev'
+
+import { cors } from "hono/cors";
+import { configCORS, configIpRestriction } from "./config.ts"; 
+import { ipRestriction } from "hono/ip-restriction";
+
+import { apikey } from "./middleware/apikey.ts";
 import { auth } from "./middleware/auth.ts";
 
 import authRouter from './resources/authentication/authRouter.ts';
 import usersRouter from './resources/users/usersRouter.ts';
 import storageRouter from './resources/storage/storageRouter.ts';
-import { cors } from "hono/cors";
-import { configCORS, configIpRestriction } from "./config.ts"; 
-import { apikey } from "./middleware/apikey.ts";
-import { ipRestriction } from "hono/ip-restriction";
 
 const app = new Hono<{ Bindings: Env, Variables: JwtVariables }>().basePath('/api');
 
@@ -31,5 +35,7 @@ app.use('*', auth);
 
 app.route('/users', usersRouter);
 app.route('/storage', storageRouter);
+
+showRoutes(app, {verbose: true});
 
 export default app;

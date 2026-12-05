@@ -94,7 +94,7 @@ async function updateDataStorage(c: Context<{ Bindings: Env }>, userPayload?: Us
         "operation": body.operation,
         ...(userPayload && {
             username: userPayload.name,
-            game_token: userPayload.token,
+            user_token: userPayload.token,
         })
     }
 
@@ -123,7 +123,7 @@ async function removeDataStorage(c: Context<{ Bindings: Env }>, userPayload?: Us
         "key": key,
         ...(userPayload && {
             username: userPayload.name,
-            game_token: userPayload.token,
+            user_token: userPayload.token,
         })
     }
 
@@ -151,7 +151,7 @@ async function getStorageKeys(c: Context<{ Bindings: Env }>, userPayload?: UserP
         "pattern": pattern,
         ...(userPayload && {
             username: userPayload.name,
-            game_token: userPayload.token,
+            user_token: userPayload.token,
         })
     }
 

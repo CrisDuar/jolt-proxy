@@ -26,7 +26,7 @@ async function fetchDataStoreKey(c: Context<{ Bindings: Env }>, userPayload?: Us
         "key": key,
         ...(userPayload && {
             username: userPayload.name,
-            game_token: userPayload.token,
+            user_token: userPayload.token,
         })
     }
 
@@ -57,7 +57,7 @@ async function setDataStorage(c: Context<{ Bindings: Env }>, userPayload?: UserP
         "data": body.data,
         ...(userPayload && {
             username: userPayload.name,
-            game_token: userPayload.token,
+            user_token: userPayload.token,
         })
     }
 

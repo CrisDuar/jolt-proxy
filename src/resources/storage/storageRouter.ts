@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import * as controller from "./storageController.ts"
-import { allowDeleteMethods } from "../../config.ts";
+import { filterDeleteMethods } from "../../middleware/deleteMethods.ts";
 
 const router = new Hono()
 
@@ -16,12 +16,7 @@ router.post("/data/user", controller.setUserKey);
 router.put("/data", controller.updateGlobalKey);
 router.put("/data/user", controller.updateUserKey);
 
-router.use('*', async (c, next) => {
-
-    if (!allowDeleteMethods) return c.json({ error: 'Forbidden' }, 403);
-
-    await next();
-});
+router.use('*', filterDeleteMethods);
 
 router.delete("/data/:key", controller.removeGlobalKey);
 router.delete("/data/user/:key", controller.removeUserKey);

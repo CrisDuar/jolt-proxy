@@ -86,9 +86,9 @@ The application currently has the following resources.
 |--------|-------------|--------|
 | `authentication` | Contains the functionalities to log in. | **Functional** |
 | `users` | Users features, such as logged user info, sessions and friends. | **Functional** | 
-| `storage` | Cloud storage of key-value string pairs | **WIP** |
-| `scores` | Online score tables | **Not implemented yet** |
-| `trophies` | Game trophies and achievements | **Not implemented yet** |
+| `storage` | Cloud storage of key-value string pairs | **Functional** |
+| `scores` | Online score tables | **Functional** |
+| `trophies` | Game trophies and achievements | **Functional** |
 | `time` | Time data from the Game Jolt server | **Not implemented yet** |
 
 Here are some examples of endpoints you may use.  

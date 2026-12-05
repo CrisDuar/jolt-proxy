@@ -15,6 +15,7 @@ import authRouter from './resources/authentication/authRouter.ts';
 import usersRouter from './resources/users/usersRouter.ts';
 import storageRouter from './resources/storage/storageRouter.ts';
 import scoreRouter from './resources/scoreboards/scoreRouter.ts';
+import trophiesRouter from './resources/trophies/trophiesRouter.ts';
 
 const app = new Hono<{ Bindings: Env, Variables: JwtVariables }>().basePath('/api');
 
@@ -37,7 +38,8 @@ app.use('*', auth);
 app.route('/users', usersRouter);
 app.route('/storage', storageRouter);
 app.route('/scores', scoreRouter);
+app.route('/trophies', trophiesRouter);
 
-showRoutes(app, {verbose: true});
+showRoutes(app, {verbose: false});
 
 export default app;

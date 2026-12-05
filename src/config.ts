@@ -9,3 +9,5 @@ export const configIpRestriction = {
   denyList: [],
   allowList: ['*'],
 }
+
+export const allowDeleteMethods = true;
